@@ -21,6 +21,24 @@ class CourseController extends Controller
         ]);
     }
 
+    // Search courses by name and return them as JSON
+    public function search(Request $request)
+    {
+        $search = $request->query('search');
+
+        // Admin searches all courses, a user searches only their own courses
+        $query = $request->user()->role === 'admin'
+            ? Course::query()
+            : $request->user()->courses();
+
+        $courses = $query
+            ->where('name', 'like', "%{$search}%")
+            ->latest()
+            ->get();
+
+        return response()->json($courses);
+    }
+
     // Display the create course form
     public function create()
     {

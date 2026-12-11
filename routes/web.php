@@ -24,8 +24,14 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    // Load student data (must be before the resource route)
+    Route::get('/students/data', [StudentController::class, 'data'])->name('students.data');
+
     // Register all seven Student CRUD routes
     Route::resource('students', StudentController::class);
+
+    // Search courses (must be before the resource route)
+    Route::get('/courses/search', [CourseController::class, 'search'])->name('courses.search');
 
     // Register all seven Course CRUD routes
     Route::resource('courses', CourseController::class);

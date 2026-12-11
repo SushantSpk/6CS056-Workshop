@@ -18,9 +18,9 @@ class StoreCourseRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'description' => 'required|string|max:255',
             'duration' => 'required|integer|min:1',
-            'fee' => 'required|numeric|min:0',
+            'fee' => 'required|numeric|min:0|max:99999999.99',
             'difficulty' => [
                 'required',
                 Rule::in(['Easy', 'Medium', 'Hard']),

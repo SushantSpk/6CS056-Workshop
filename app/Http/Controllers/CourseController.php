@@ -4,15 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
-    // Display all courses
-    public function index()
+    // Display all courses for admin, otherwise only the user's own courses
+    public function index(Request $request)
     {
+        $courses = $request->user()->role === 'admin'
+            ? Course::latest()->get()
+            : $request->user()->courses()->latest()->get();
+
         return view('course.list', [
-            'courses' => Course::all(),
+            'courses' => $courses,
         ]);
     }
 
@@ -25,7 +30,8 @@ class CourseController extends Controller
     // Save a new course
     public function store(Request $request)
     {
-        $course = Course::create($request->validate($this->rules()));
+        // The logged in user is the owner, user_id is never taken from the form
+        $course = $request->user()->courses()->create($request->validate($this->rules()));
 
         return redirect()
             ->route('courses.index')
@@ -35,6 +41,8 @@ class CourseController extends Controller
     // Display one course
     public function show(Course $course)
     {
+        Gate::authorize('manage-course', $course);
+
         return view('course.detail', [
             'course' => $course,
         ]);
@@ -43,6 +51,8 @@ class CourseController extends Controller
     // Display the edit course form
     public function edit(Course $course)
     {
+        Gate::authorize('manage-course', $course);
+
         return view('course.edit', [
             'course' => $course,
         ]);
@@ -51,6 +61,8 @@ class CourseController extends Controller
     // Update an existing course
     public function update(Request $request, Course $course)
     {
+        Gate::authorize('manage-course', $course);
+
         $course->update($request->validate($this->rules()));
 
         return redirect()
@@ -61,6 +73,8 @@ class CourseController extends Controller
     // Delete a course
     public function destroy(Course $course)
     {
+        Gate::authorize('manage-course', $course);
+
         $course->delete();
 
         return redirect()
@@ -73,9 +87,9 @@ class CourseController extends Controller
     {
         return [
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'description' => 'required|string|max:255',
             'duration' => 'required|integer|min:1',
-            'fee' => 'required|numeric|min:0',
+            'fee' => 'required|numeric|min:0|max:99999999.99',
             'difficulty' => [
                 'required',
                 Rule::in(['Easy', 'Medium', 'Hard']),

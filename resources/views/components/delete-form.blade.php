@@ -2,11 +2,11 @@
 @props(['action'])
 
 <form action="{{ $action }}" method="POST"
-      class="inline-form"
+      class="inline"
       onsubmit="return confirm('Are you sure you want to delete this record?')">
 
     @csrf
     @method('DELETE')
 
-    <button type="submit" class="btn btn-danger">Delete</button>
+    <button type="submit" class="cursor-pointer rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-sm font-medium text-red-700 hover:bg-red-100">Delete</button>
 </form>

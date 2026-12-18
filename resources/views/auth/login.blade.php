@@ -1,31 +1,39 @@
 <x-layouts.app title="Login">
 
-    <h1>Login</h1>
+    <div class="flex min-h-[60vh] items-center justify-center">
 
-    <form action="{{ route('login') }}" method="POST">
+        <div class="w-full max-w-md rounded-lg border border-gray-200 bg-white p-4 shadow-sm md:p-8">
 
-        @csrf
+            <h1 class="mb-6 text-2xl font-bold text-gray-900">Login</h1>
 
-        <x-form-input
-            name="email"
-            label="Email"
-            type="email"
-        />
+            <form action="{{ route('login') }}" method="POST">
 
-        <x-form-input
-            name="password"
-            label="Password"
-            type="password"
-        />
+                @csrf
 
-        <button type="submit" class="btn">
-            Login
-        </button>
+                <x-form-input
+                    name="email"
+                    label="Email"
+                    type="email"
+                />
 
-        <a href="{{ route('register') }}">
-            Create an account
-        </a>
+                <x-form-input
+                    name="password"
+                    label="Password"
+                    type="password"
+                />
 
-    </form>
+                <button type="submit" class="mt-2 w-full cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                    Login
+                </button>
+
+                <a href="{{ route('register') }}" class="mt-4 block text-center text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline">
+                    Create an account
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
 
 </x-layouts.app>

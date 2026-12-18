@@ -1,42 +1,50 @@
 <x-layouts.app title="Register">
 
-    <h1>Register</h1>
+    <div class="flex min-h-[60vh] items-center justify-center">
 
-    <form action="{{ route('register') }}" method="POST">
+        <div class="w-full max-w-md rounded-lg border border-gray-200 bg-white p-4 shadow-sm md:p-8">
 
-        @csrf
+            <h1 class="mb-6 text-2xl font-bold text-gray-900">Register</h1>
 
-        <x-form-input
-            name="name"
-            label="Name"
-        />
+            <form action="{{ route('register') }}" method="POST">
 
-        <x-form-input
-            name="email"
-            label="Email"
-            type="email"
-        />
+                @csrf
 
-        <x-form-input
-            name="password"
-            label="Password"
-            type="password"
-        />
+                <x-form-input
+                    name="name"
+                    label="Name"
+                />
 
-        <x-form-input
-            name="password_confirmation"
-            label="Confirm Password"
-            type="password"
-        />
+                <x-form-input
+                    name="email"
+                    label="Email"
+                    type="email"
+                />
 
-        <button type="submit" class="btn">
-            Register
-        </button>
+                <x-form-input
+                    name="password"
+                    label="Password"
+                    type="password"
+                />
 
-        <a href="{{ route('login') }}">
-            Already have an account?
-        </a>
+                <x-form-input
+                    name="password_confirmation"
+                    label="Confirm Password"
+                    type="password"
+                />
 
-    </form>
+                <button type="submit" class="mt-2 w-full cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                    Register
+                </button>
+
+                <a href="{{ route('login') }}" class="mt-4 block text-center text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline">
+                    Already have an account?
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
 
 </x-layouts.app>
